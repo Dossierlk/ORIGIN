@@ -161,10 +161,39 @@ export function createTectonicEngine(
     };
   }
 
+  function exportState() {
+    return {
+      totalYears,
+      yearsSinceMapUpdate,
+      mapUpdates,
+      plates: plates.map(({ x, y, z }) => ({ x, y, z }))
+    };
+  }
+
+  function importState(state) {
+    if (!state || !Array.isArray(state.plates) || state.plates.length !== plates.length) {
+      throw new Error("Invalid tectonic save state");
+    }
+    state.plates.forEach((saved, index) => {
+      if (![saved.x, saved.y, saved.z].every(Number.isFinite)) {
+        throw new Error("Invalid saved plate coordinates");
+      }
+      plates[index].x = saved.x;
+      plates[index].y = saved.y;
+      plates[index].z = saved.z;
+    });
+    totalYears = Math.max(0, Number(state.totalYears) || 0);
+    yearsSinceMapUpdate = Math.max(0, Number(state.yearsSinceMapUpdate) || 0);
+    mapUpdates = Math.max(0, Number(state.mapUpdates) || 0);
+    rebuildPlateMap();
+  }
+
   return {
     advance,
     motions,
     rebuildPlateMap,
+    exportState,
+    importState,
 
     get totalYears() {
       return totalYears;
