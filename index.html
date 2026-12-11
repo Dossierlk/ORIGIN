@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ORIGIN — World Observatory</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="loading">INITIALIZING GENESIS WORLD ENGINE...</div>
+  <header class="brand">
+    <div class="wordmark">ORIGIN</div>
+    <div class="subtitle">A SMALL UNIVERSE · AN INDEPENDENT HISTORY</div>
+  </header>
+  <aside class="panel">
+    <div class="panel-title">GENESIS · WORLD STATUS</div>
+    <div class="stat"><span>Radius</span><b>4,778 km</b></div>
+    <div class="stat"><span>Surface gravity</span><b>1.00 g</b></div>
+    <div class="stat"><span>Ocean target</span><b>71%</b></div>
+    <div class="stat"><span>Starting plates</span><b>12</b></div>
+    <div class="stat"><span>World time</span><b id="world-time">Day 1 · 00:00</b></div>
+    <div class="stat"><span>Engine</span><b id="engine-status">Starting</b></div>
+    <div class="panel-note">Planet foundation · Phase 1</div>
+  </aside>
+  <nav class="controls">
+    <button id="view-planet" class="active">Planet view</button>
+    <button id="toggle-clouds">Clouds: ON</button>
+    <button id="toggle-rotation">Pause rotation</button>
+    <button id="reset-view">Reset view</button>
+  </nav>
+  <div class="help">Drag to rotate · Scroll to zoom</div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

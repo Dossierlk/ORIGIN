@@ -1,0 +1,17 @@
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030914;color:#e8f2fa;font-family:Arial,Helvetica,sans-serif}
+canvas{display:block}
+#loading{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:#030914;color:#b9d7eb;letter-spacing:3px;font-size:12px}
+.brand{position:fixed;z-index:2;top:25px;left:30px;pointer-events:none}
+.wordmark{font-size:29px;font-weight:700;letter-spacing:8px}
+.subtitle{margin-top:7px;color:#8ea9bf;font-size:9px;letter-spacing:2.5px}
+.panel{position:fixed;z-index:2;left:25px;bottom:25px;width:230px;padding:15px 16px;background:#071525d9;border:1px solid #29435b;border-radius:10px;backdrop-filter:blur(8px);font-size:12px}
+.panel-title{font-size:10px;letter-spacing:2px;color:#a9c7dc;margin-bottom:12px}
+.stat{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid #1c3043;color:#9eb3c4}
+.stat b{font-weight:600;color:#e2edf5}
+.panel-note{padding-top:11px;color:#7fa6c2;font-size:10px;letter-spacing:1px}
+.controls{position:fixed;z-index:2;right:22px;top:22px;display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end;max-width:440px}
+button{border:1px solid #35536d;background:#0c2033e8;color:#d9eafa;padding:10px 12px;border-radius:7px;cursor:pointer;font-size:11px}
+button:hover,button.active{background:#1a3b58;border-color:#6b9bc0}
+.help{position:fixed;right:25px;bottom:25px;color:#819bb0;font-size:11px;pointer-events:none}
+@media(max-width:650px){.brand{top:15px;left:15px}.wordmark{font-size:22px}.controls{top:75px;left:12px;right:12px;justify-content:flex-start}.panel{left:12px;bottom:12px;width:205px}.help{right:12px;bottom:15px}}
