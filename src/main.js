@@ -2,6 +2,7 @@
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
 import { createTectonicEngine } from "./world/tectonics.js";
 import { createEventSystem } from "./render/events.js";
+import { createHydrologyOverlay } from "./render/hydrology.js";
 import { WORLD } from "./config.js";
 import { generateTerrain } from "./world/terrain.js";
 import { buildDrainage } from "./world/hydrology.js";
@@ -120,6 +121,10 @@ const climate = initialClimate(terrain, WORLD);
 
 // Planet
 const planet = createPlanet(scene, terrain);
+const riverNetwork = createHydrologyOverlay(planet.group, terrain, drainage);
+const riverCountDisplay = document.getElementById("river-count");
+if (riverCountDisplay) riverCountDisplay.textContent = riverNetwork.riverPaths.toLocaleString();
+console.info("GENESIS drainage network rendered", riverNetwork);
 const eventSystem = createEventSystem(
   planet.group,
   terrain
