@@ -290,6 +290,9 @@ try {
   console.error("GENESIS restore failed; starting fresh:", error);
 }
 
+// Align the Nature Engine calendar with the restored simulation clock.
+nature.setWorldTime(worldSeconds);
+
 const saveButton = document.getElementById("save-world");
 if (saveButton) {
   saveButton.addEventListener("click", () => {
