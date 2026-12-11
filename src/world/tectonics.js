@@ -185,7 +185,8 @@ export function createTectonicEngine(
     totalYears = Math.max(0, Number(state.totalYears) || 0);
     yearsSinceMapUpdate = Math.max(0, Number(state.yearsSinceMapUpdate) || 0);
     mapUpdates = Math.max(0, Number(state.mapUpdates) || 0);
-    rebuildPlateMap();
+    // Keep the deterministic terrain boundary arrays until the next scheduled map rebuild.
+    // The current geology and hazard fields are still based on the initial map.
   }
 
   return {
