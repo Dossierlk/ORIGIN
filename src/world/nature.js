@@ -175,6 +175,7 @@ export function createNatureEngine(terrain, world, drainage) {
 
   return {
     advance,
+    setWorldTime(seconds) { worldSeconds = Math.max(0, Number(seconds) || 0); },
     getState() {
       return {
         worldSeconds,
