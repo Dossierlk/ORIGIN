@@ -20,6 +20,7 @@ export function createNatureEngine(terrain, world, drainage) {
   const temperature = new Float32Array(count);
   const precipitation = new Float32Array(count);
   const evapotranspiration = new Float32Array(count);
+  const landCount = land.reduce((sum, value) => sum + value, 0);
   const order = Array.from({ length: count }, (_, i) => i)
     .sort((a, b) => elevation[b] - elevation[a]);
 
@@ -114,7 +115,7 @@ export function createNatureEngine(terrain, world, drainage) {
         available += melt;
       }
 
-      const infiltrationCapacity = (1.8 + (1 - clamp(soilWater[i] / 220, 0, 1)) * 8) * days;
+      const infiltrationCapacity = (0.35 + (1 - clamp(soilWater[i] / 220, 0, 1)) * 2.2) * days;
       const infiltration = Math.min(Math.max(0, available), infiltrationCapacity);
       available -= infiltration;
       const actualEvap = Math.min(soilWater[i] + infiltration, evap);
@@ -143,7 +144,7 @@ export function createNatureEngine(terrain, world, drainage) {
     totalEvapMm += evapSum / count;
     totalRunoff = runoffSum / count;
     meanTemperature = tempTotal / count;
-    meanSoilWater = soilTotal / Math.max(1, land.reduce((a, b) => a + b, 0));
+    meanSoilWater = soilTotal / Math.max(1, landCount);
     meanPrecipitation = rainSum / count / Math.max(days, 1e-9);
 
     lastStep = {
