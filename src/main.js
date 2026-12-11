@@ -236,6 +236,63 @@ const SECONDS_PER_YEAR = 365.25 * 24 * 60 * 60;
 let worldSeconds = 0;
 
 // --------------------------------------------------
+// WORLD SAVE / RECOVERY
+// --------------------------------------------------
+
+const SAVE_INTERVAL_MS = 30000;
+let lastSaveAt = 0;
+
+function saveCurrentWorld() {
+  try {
+    const savedAt = saveWorldSnapshot({
+      worldSeconds,
+      tectonics: tectonics.exportState(),
+      hazards: hazards.exportState()
+    });
+    lastSaveAt = performance.now();
+    engineStatus.textContent = "World saved";
+    console.info("GENESIS snapshot saved", savedAt);
+    return true;
+  } catch (error) {
+    engineStatus.textContent = "Save failed";
+    console.error("GENESIS save failed:", error);
+    return false;
+  }
+}
+
+try {
+  const snapshot = loadWorldSnapshot();
+  if (snapshot) {
+    worldSeconds = snapshot.worldSeconds;
+    tectonics.importState(snapshot.tectonics);
+    hazards.importState(snapshot.hazards);
+
+    for (const event of hazards.events.slice(-20).reverse()) {
+      eventSystem.addEvent(event);
+    }
+
+    engineStatus.textContent = "World restored";
+    console.info("GENESIS snapshot restored", snapshot.savedAt);
+  } else {
+    engineStatus.textContent = "New world · unsaved";
+  }
+} catch (error) {
+  engineStatus.textContent = "Save incompatible";
+  console.error("GENESIS restore failed; starting fresh:", error);
+}
+
+const saveButton = document.getElementById("save-world");
+if (saveButton) {
+  saveButton.addEventListener("click", () => {
+    saveCurrentWorld();
+    saveButton.textContent = "Saved";
+    setTimeout(() => { saveButton.textContent = "Save world"; }, 1500);
+  });
+}
+
+window.addEventListener("pagehide", saveCurrentWorld);
+
+// --------------------------------------------------
 // MAIN LOOP
 // --------------------------------------------------
 
