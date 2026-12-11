@@ -9,6 +9,7 @@ import { initialClimate } from "./world/climate.js";
 import { createPlanet } from "./render/planet.js";
 import { buildGeology } from "./world/geology.js";
 import { createGeologicalActivity } from "./world/geohazards.js";
+import { loadWorldSnapshot, saveWorldSnapshot } from "./world/persistence.js";
 
 // --------------------------------------------------
 // ORIGIN — GENESIS INITIALIZATION
