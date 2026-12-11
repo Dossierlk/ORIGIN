@@ -6,6 +6,7 @@ import { createHydrologyOverlay } from "./render/hydrology.js";
 import { WORLD } from "./config.js";
 import { generateTerrain } from "./world/terrain.js";
 import { buildDrainage } from "./world/hydrology.js";
+import { createNatureEngine } from "./world/nature.js";
 import { initialClimate } from "./world/climate.js";
 import { createPlanet } from "./render/planet.js";
 import { buildGeology } from "./world/geology.js";
@@ -118,6 +119,7 @@ const hazards = createGeologicalActivity(
 // Hydrology and climate
 const drainage = buildDrainage(terrain);
 const climate = initialClimate(terrain, WORLD);
+const nature = createNatureEngine(terrain, WORLD, drainage);
 
 // Planet
 const planet = createPlanet(scene, terrain);
@@ -143,7 +145,8 @@ console.info("GENESIS initialized", {
   earthquakeZones: hazards.candidateCounts.earthquake,
   volcanicZones: hazards.candidateCounts.volcano,
   drainage: !!drainage,
-  climate: !!climate
+  climate: !!climate,
+  natureEngine: nature.model
 });
 
 // --------------------------------------------------
@@ -234,6 +237,7 @@ document.getElementById("view-planet").onclick = () => {
 // --------------------------------------------------
 
 const clock = new THREE.Clock();
+let lastNatureStats = null;
 
 const SIMULATION_SPEED = 3600 / WORLD.simulationSecondsPerWorldHour;
 const SECONDS_PER_YEAR = 365.25 * 24 * 60 * 60;
@@ -318,6 +322,18 @@ function animate() {
     (dt * SIMULATION_SPEED) / SECONDS_PER_YEAR;
 
   const tectonicResult = tectonics.advance(elapsedYears);
+  const natureStats = nature.advance(dt * SIMULATION_SPEED);
+  if (natureStats && natureStats !== lastNatureStats) {
+    lastNatureStats = natureStats;
+    const temp = document.getElementById("nature-temp");
+    const rain = document.getElementById("nature-rain");
+    const soil = document.getElementById("nature-soil");
+    const rivers = document.getElementById("nature-rivers");
+    if (temp) temp.textContent = `${natureStats.meanTemperatureC.toFixed(1)} °C`;
+    if (rain) rain.textContent = `${natureStats.meanPrecipitationMmDay.toFixed(1)} mm/day`;
+    if (soil) soil.textContent = `${natureStats.meanSoilWaterMm.toFixed(1)} mm`;
+    if (rivers) rivers.textContent = natureStats.activeRiverCells.toLocaleString();
+  }
   const newEvents = hazards.advance(elapsedYears);
 
   if (tectonicResult.mapUpdated) {
