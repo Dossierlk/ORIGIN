@@ -105,10 +105,10 @@ export function createNatureEngine(terrain, world, drainage) {
         continue;
       }
 
-      let available = soilWater[i] + rain;
+      let available = rain;
       if (temperature[i] < 0) {
         snowWater[i] += rain;
-        available -= rain;
+        available = 0;
       } else if (snowWater[i] > 0) {
         const melt = Math.min(snowWater[i], temperature[i] * 0.035 * days);
         snowWater[i] -= melt;
