@@ -161,11 +161,41 @@ export function createGeologicalActivity(terrain, geology, seed = 20261210) {
     return newEvents;
   }
 
+  function exportState() {
+    return {
+      randomState,
+      worldYears,
+      totalEarthquakes,
+      totalEruptions,
+      stress: Array.from(stress),
+      volcanicActivity: Array.from(volcanicActivity),
+      events: events.slice(-500)
+    };
+  }
+
+  function importState(state) {
+    if (!state || !Array.isArray(state.stress) ||
+        !Array.isArray(state.volcanicActivity) ||
+        state.stress.length !== size ||
+        state.volcanicActivity.length !== size) {
+      throw new Error("Invalid geological hazard save state");
+    }
+    randomState = (Number(state.randomState) >>> 0);
+    worldYears = Math.max(0, Number(state.worldYears) || 0);
+    totalEarthquakes = Math.max(0, Number(state.totalEarthquakes) || 0);
+    totalEruptions = Math.max(0, Number(state.totalEruptions) || 0);
+    stress.set(state.stress);
+    volcanicActivity.set(state.volcanicActivity);
+    events.splice(0, events.length, ...(Array.isArray(state.events) ? state.events.slice(-500) : []));
+  }
+
   return {
     advance,
     stress,
     volcanicActivity,
     events,
+    exportState,
+    importState,
     get worldYears() {
       return worldYears;
     },
