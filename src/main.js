@@ -301,6 +301,10 @@ function animate() {
 
   const dt = Math.min(clock.getDelta(), 0.05);
 
+  if (performance.now() - lastSaveAt >= SAVE_INTERVAL_MS) {
+    saveCurrentWorld();
+  }
+
   // Advance world time
   worldSeconds += dt * SIMULATION_SPEED;
 
