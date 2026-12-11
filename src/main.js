@@ -292,18 +292,20 @@ function animate() {
   const elapsedYears =
     (dt * SIMULATION_SPEED) / SECONDS_PER_YEAR;
 
+  const tectonicResult = tectonics.advance(elapsedYears);
   const newEvents = hazards.advance(elapsedYears);
+
   if (tectonicResult.mapUpdated) {
-  console.info("ORIGIN tectonic map updated", {
-    geologicalYears: tectonicResult.totalYears,
-    mapUpdates: tectonicResult.mapUpdates
-  });
-}
+    console.info("ORIGIN tectonic map updated", {
+      geologicalYears: tectonicResult.totalYears,
+      mapUpdates: tectonicResult.mapUpdates
+    });
+  }
 
   for (const event of newEvents) {
-  console.info("GENESIS geological event:", event);
-  eventSystem.addEvent(event);
-}
+    console.info("GENESIS geological event:", event);
+    eventSystem.addEvent(event);
+  }
 
   // World clock display
   const totalHours = Math.floor(worldSeconds / 3600);
